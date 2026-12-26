@@ -10,6 +10,7 @@ export const config = {
   // Limits that keep token use low
   topK: 20,
   topN: 4,
+  minScore: 0.05,
   maxAnswerTokens: 800,
   maxUploadChars: 100_000,
 };

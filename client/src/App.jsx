@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Ask from './Ask.jsx';
 
 export default function App() {
   const [status, setStatus] = useState('Checking the server…');
@@ -60,11 +61,7 @@ export default function App() {
         <p role="status">{note}</p>
       </section>
 
-      <section>
-        <label htmlFor="q">Question</label>
-        <input id="q" placeholder="Ask about the document" />
-        <button disabled>Ask</button>
-      </section>
+      <Ask />
     </main>
   );
 }

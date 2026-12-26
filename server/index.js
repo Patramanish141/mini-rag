@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { ingest } from './ingest.js';
+import { answer } from './query.js';
 
 const app = express();
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../client/dist');
@@ -34,6 +35,12 @@ app.post('/api/documents', limiter, async (req, res) => {
   const started = Date.now();
   const result = await ingest(text, String(title ?? '').trim().slice(0, 120));
   res.json({ ...result, ms: Date.now() - started });
+});
+
+app.post('/api/query', limiter, async (req, res) => {
+  const question = String(req.body?.question ?? '').trim();
+  if (!question || question.length > 500) return res.status(400).json({ error: 'Ask a question of up to 500 characters.' });
+  res.json(await answer(question));
 });
 
 app.use(express.static(dist));
