@@ -1,0 +1,16 @@
+[
+  { "q": "How do layer 4 and layer 7 load balancers differ?",
+    "expected": "Layer 4 routes on IP address and port; layer 7 inspects content such as headers or path.",
+    "evidence": "A layer 4 load balancer makes routing decisions", "must": ["port", "header|content|path"] },
+  { "q": "How can a cache stampede be mitigated?",
+    "expected": "A lock or semaphore, or probabilistic early expiration.",
+    "evidence": "using a lock or semaphore so that only one request", "must": ["lock|semaphore", "early"] },
+  { "q": "Which consensus algorithm elects a single leader, and what happens if that leader fails?",
+    "expected": "Raft; the remaining nodes elect a new leader.",
+    "evidence": "Raft simplifies the conceptual model", "must": ["raft", "elect"] },
+  { "q": "In the URL shortener example, how many new URLs per month and what read-to-write ratio are expected?",
+    "expected": "500 million new URLs per month and about 100 reads per write.",
+    "evidence": "500 million new URLs per month", "must": ["500", "100"] },
+  { "q": "How much does it cost per month to host the URL shortener on AWS?",
+    "expected": "Not in the document, so the app should decline.", "evidence": null, "must": [] }
+]

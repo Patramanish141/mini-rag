@@ -5,7 +5,7 @@ const MIN = 800, MAX = 1000, OVERLAP = 120; // tokens (counted with gpt-tokenize
 // How good is a break before words[i]? 3 heading, 2 paragraph, 1 sentence, 0 mid-sentence
 function breakScore(words, i) {
   const next = words[i].text, prev = words[i - 1].text;
-  if (/\n#{1,6}$/.test(next)) return 3;
+  if (/\n(#{1,6}|SECTION)$/.test(next)) return 3;
   if (/^\s*\n\s*\n/.test(next)) return 2;
   return /[.!?]["')\]]?$/.test(prev) ? 1 : 0;
 }
@@ -17,7 +17,7 @@ export function chunkText(text) {
     offset += w.tokens;
     return w;
   });
-  const headings = [...text.matchAll(/^#{1,6}\s+(.+)$/gm)];
+  const headings = [...text.matchAll(/^(?:#{1,6}\s+|(?=SECTION \d+:))(.+)$/gm)];
   const chunks = [];
   let start = 0;
 
