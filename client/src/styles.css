@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; --accent: #2f5bd3; font-family: system-ui, sans-serif; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; }
+section { display: grid; gap: .5rem; margin-top: 2rem; }
+label { font-weight: 600; }
+textarea, input { font: inherit; padding: .6rem; border: 1px solid #8886; border-radius: 6px; }
+button { justify-self: start; font: inherit; padding: .5rem 1.2rem; border: 0; border-radius: 6px; background: var(--accent); color: white; }
+button:disabled { opacity: .5; }
