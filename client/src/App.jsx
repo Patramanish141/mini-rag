@@ -47,10 +47,16 @@ export default function App() {
 
   return (
     <main>
-      <h1>Ask your documents</h1>
-      <p role="status">{status}</p>
+      <header>
+        <h1>Ask your documents</h1>
+        <p>Add text, ask a question, and check each claim against its source.</p>
+        {status !== 'Server ready' && <p role="status">{status}</p>}
+      </header>
+
+      <div className="columns">
 
       <section>
+        <h2>Add a document</h2>
         <label htmlFor="title">Title (optional)</label>
         <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
         <label htmlFor="file">Text or Markdown file (optional)</label>
@@ -62,6 +68,7 @@ export default function App() {
       </section>
 
       <Ask />
+      </div>
     </main>
   );
 }
