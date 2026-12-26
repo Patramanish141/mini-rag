@@ -79,7 +79,21 @@ Environment variables: `OPENAI_API_KEY`, `LLM_MODEL`, `JINA_API_KEY`, `QDRANT_UR
 Gold set: `eval/gold.json`. Document: `eval/rag_test_document.txt`. Run `npm run eval -- <app URL>`.
 
 <!-- eval:start -->
-Not run yet.
+Run on 2026-12-26 against https://mini-rag-jn3i.onrender.com.
+
+| # | Question | Expected answer | Evidence in top 4 | Result |
+|---|---|---|---|---|
+| 1 | How do layer 4 and layer 7 load balancers differ? | Layer 4 routes on IP address and port; layer 7 inspects content such as headers or path. | hit at [1] | Pass |
+| 2 | How can a cache stampede be mitigated? | A lock or semaphore, or probabilistic early expiration. | hit at [1] | Pass |
+| 3 | Which consensus algorithm elects a single leader, and what happens if that leader fails? | Raft; the remaining nodes elect a new leader. | hit at [1] | Pass |
+| 4 | In the URL shortener example, how many new URLs per month and what read-to-write ratio are expected? | 500 million new URLs per month and about 100 reads per write. | hit at [1] | Pass |
+| 5 | How much does it cost per month to host the URL shortener on AWS? | Not in the document, so the app should decline. | - | Pass |
+
+- Success rate: 5/5
+- Recall@4 (answerable questions whose evidence was retrieved): 4/4
+- Mean precision@4 (share of kept chunks containing the evidence): 0.38. Each question has one key passage, so this is low by design.
+
+A pass needs the key terms and a citation to the chunk holding the evidence; the unanswerable question passes if the app declines. This is a keyword check on a very small set, so read the answers too.
 <!-- eval:end -->
 
 ## Remarks

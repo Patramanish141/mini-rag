@@ -5,9 +5,23 @@ const base = (process.argv[2] || 'http://localhost:3000').replace(/\/+$/, '');
 const read = (p) => readFile(new URL(p, import.meta.url), 'utf8');
 const flat = (s) => s.replace(/\s+/g, ' ');
 
-async function post(path, body) {
+async function post(path, body, attempt = 1) {
   const res = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const data = await res.json();
+  const raw = await res.text();
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    // Not from our API: usually the host waking up, restarting or failing
+    const title = raw.match(/<title>(.*?)<\/title>|<pre>(.*?)<\/pre>/is);
+    const info = `HTTP ${res.status} ${title?.[1] ?? title?.[2] ?? raw.slice(0, 200)}`;
+    if (attempt < 3 && res.status >= 500) {
+      console.log(`${path}: ${info}. Retrying in 30 s…`);
+      await new Promise((r) => setTimeout(r, 30_000));
+      return post(path, body, attempt + 1);
+    }
+    throw new Error(`${path}: ${info}`);
+  }
   if (!res.ok) throw new Error(`${path}: ${data.error}`);
   return data;
 }
